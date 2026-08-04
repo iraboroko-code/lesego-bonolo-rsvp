@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>RSVP Responses — Lesego & Bonolo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Tenor+Sans&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<style>
+  :root{
+    --ivory: #FAF6EC;
+    --cream: #F3ECDA;
+    --champagne: #E8D9B5;
+    --gold-deep: #A57F35;
+    --gold: #C49A4E;
+    --gold-light: #E1C387;
+    --ink: #2B2620;
+    --ink-soft: #5C5346;
+    --line: rgba(165,127,53,0.32);
+    --shadow: rgba(70,52,18,0.16);
+    --serif: 'Playfair Display', serif;
+    --body: 'Tenor Sans', sans-serif;
+    --accent-serif: 'Cormorant Garamond', serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(222,196,135,0.35) 0%, transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(222,196,135,0.28) 0%, transparent 45%),
+      linear-gradient(180deg, #FCF9F2 0%, #F8F1E3 50%, #FBF7EF 100%);
+  }
+
+  .wrap{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  header.page-head{
+    text-align:center;
+    margin-bottom: 36px;
+  }
+
+  .eyebrow{
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  h1{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 34px;
+    margin: 10px 0 6px;
+    color: var(--ink);
+  }
+
+  .divider{
+    width: 60px;
+    height: 1px;
+    margin: 14px auto 6px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .subtext{
+    font-family: var(--accent-serif);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+
+  .status-badge{
+    display:inline-block;
+    margin-top: 14px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-family: var(--body);
+    font-style: normal;
+  }
+  .status-live{ background: rgba(122,155,110,0.15); color: #4C7A45; }
+  .status-local{ background: rgba(196,154,78,0.16); color: var(--gold-deep); }
+
+  /* ===== Login screen ===== */
+  .login-wrap{
+    max-width: 380px;
+    margin: 90px auto;
+    padding: 0 24px;
+    text-align: center;
+  }
+  .login-card{
+    background: rgba(255,253,247,0.92);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 40px 30px;
+    box-shadow: 0 16px 36px -18px var(--shadow);
+  }
+  .login-card .lock-icon{
+    width: 30px; height: 30px;
+    stroke: var(--gold-deep);
+    margin: 0 auto 14px;
+  }
+  .login-card h2{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .login-card p.hint{
+    font-family: var(--accent-serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+  }
+  .login-field{ margin-bottom: 14px; text-align: left; }
+  .login-field label{
+    display:block;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .login-field input{
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255,253,247,0.7);
+    font-family: var(--body);
+    font-size: 13.5px;
+    color: var(--ink);
+    outline: none;
+  }
+  .login-field input:focus{ border-color: var(--gold); }
+  .login-error{
+    font-size: 12.5px;
+    color: #A5453A;
+    margin: -4px 0 14px;
+    display: none;
+    text-align: left;
+  }
+  .login-card .btn{ width: 100%; justify-content: center; margin-top: 4px; }
+  .logout-link{
+    display:inline-block;
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* ===== Stats ===== */
+  .stats{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .stat-card{
+    background: rgba(255,253,247,0.88);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 12px;
+    text-align:center;
+  }
+  .stat-num{
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--gold-deep);
+  }
+  .stat-lbl{
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
+  /* ===== Toolbar ===== */
+  .toolbar{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .search-input{
+    flex: 1;
+    min-width: 200px;
+    padding: 11px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255,253,247,0.7);
+    font-family: var(--body);
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+  }
+  .search-input:focus{ border-color: var(--gold); }
+
+  .btn{
+    border: none;
+    cursor: pointer;
+    font-family: var(--body);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    display:inline-flex;
+    align-items:center;
+    gap: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn svg{ width: 14px; height: 14px; }
+  .btn:hover{ transform: translateY(-1px); }
+
+  .btn-gold{
+    background: linear-gradient(160deg, var(--gold-deep), var(--gold));
+    color: #FBF7EF;
+    box-shadow: 0 8px 18px -8px rgba(165,127,53,0.5);
+  }
+  .btn-outline{
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+  }
+
+  /* ===== Table ===== */
+  .table-card{
+    background: rgba(255,253,247,0.9);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px -18px var(--shadow);
+  }
+
+  table{
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th{
+    background: linear-gradient(160deg, #2B2620, #423A2E);
+    color: var(--gold-light);
+    font-family: var(--body);
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 14px 16px;
+    white-space: nowrap;
+  }
+
+  tbody td{
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td{ border-bottom: none; }
+  tbody tr:hover{ background: rgba(196,154,78,0.07); }
+
+  .name-cell{ font-family: var(--accent-serif); font-weight: 600; font-size: 15px; }
+
+  .pill{
+    display:inline-block;
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+  }
+  .pill-yes{ background: rgba(122,155,110,0.15); color: #4C7A45; }
+  .pill-no{ background: rgba(178,84,74,0.14); color: #A5453A; }
+
+  .message-cell{
+    max-width: 260px;
+    font-family: var(--accent-serif);
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .no-message{ color: rgba(92,83,70,0.4); font-style: italic; }
+
+  .row-actions{
+    display:flex;
+    gap: 10px;
+  }
+  .icon-btn{
+    background:none;
+    border:none;
+    cursor:pointer;
+    color: var(--ink-soft);
+    opacity: 0.6;
+    transition: opacity 0.15s ease, color 0.15s ease;
+  }
+  .icon-btn:hover{ opacity: 1; color: #A5453A; }
+  .icon-btn svg{ width: 15px; height: 15px; }
+
+  .empty-state{
+    text-align:center;
+    padding: 70px 20px;
+    color: var(--ink-soft);
+  }
+  .empty-state svg{ width: 46px; height: 46px; stroke: var(--gold); margin-bottom: 14px; }
+  .empty-state p{ font-family: var(--accent-serif); font-style: italic; font-size: 16px; }
+
+  footer.note{
+    text-align:center;
+    margin-top: 28px;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    opacity: 0.75;
+  }
+
+  @media (max-width: 720px){
+    .stats{ grid-template-columns: repeat(2, 1fr); }
+    .table-card{ overflow-x: auto; }
+    table{ min-width: 680px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div class="login-wrap" id="loginScreen" style="display:none;">
+  <div class="login-card">
+    <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+    <h2>Host Login</h2>
+    <p class="hint">Sign in to view Lesego &amp; Bonolo's RSVP responses</p>
+
+    <form id="loginForm">
+      <div class="login-field">
+        <label>Username</label>
+        <input type="text" id="loginUsername" required placeholder="e.g. host1" autocomplete="username">
+      </div>
+      <div class="login-field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <p class="login-error" id="loginError"></p>
+      <button type="submit" class="btn btn-gold">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+        Sign In
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD (shown after login) ============ -->
+<div class="wrap" id="dashboardContent" style="display:none;">
+
+  <header class="page-head">
+    <p class="eyebrow">Host Dashboard</p>
+    <h1>RSVP Responses</h1>
+    <div class="divider"></div>
+    <p class="subtext">Lesego &amp; Bonolo's Confirmation Ceremony</p>
+    <p class="status-badge" id="statusBadge">Checking backend connection…</p>
+    <br>
+    <span class="logout-link" onclick="toggleManageUsers()">Manage Users</span>
+    &nbsp;&middot;&nbsp;
+    <span class="logout-link" onclick="lbSignOut()">Sign out</span>
+  </header>
+
+  <!-- ============ MANAGE USERS PANEL ============ -->
+  <div class="table-card" id="manageUsersPanel" style="display:none; padding: 24px; margin-bottom: 26px;">
+    <h3 style="font-family: var(--serif); font-size: 18px; margin-bottom: 4px;">Add A Host Login</h3>
+    <p style="font-size: 12.5px; color: var(--ink-soft); margin-bottom: 18px;">
+      Create another username and password that can sign in to this dashboard.
+      Existing users can't be listed or removed here — that still needs the
+      Firebase console (see SETUP-BACKEND.md).
+    </p>
+    <form id="addUserForm" style="max-width: 360px;">
+      <div class="login-field">
+        <label>New Username</label>
+        <input type="text" id="newUsername" required placeholder="e.g. host2">
+      </div>
+      <div class="login-field">
+        <label>New Password</label>
+        <input type="password" id="newPassword" required placeholder="At least 6 characters" minlength="6">
+      </div>
+      <div class="login-field">
+        <label>Confirm Password</label>
+        <input type="password" id="newPasswordConfirm" required placeholder="Re-enter password">
+      </div>
+      <p id="addUserMessage" style="font-size: 12.5px; margin: -4px 0 14px; display:none;"></p>
+      <button type="submit" class="btn btn-gold">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+        Add User
+      </button>
+    </form>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num" id="statTotal">0</div>
+      <div class="stat-lbl">Total Responses</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statAttending">0</div>
+      <div class="stat-lbl">Attending</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statDeclined">0</div>
+      <div class="stat-lbl">Declined</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statGuests">0</div>
+      <div class="stat-lbl">Extended Guests</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" class="search-input" id="searchInput" placeholder="Search by name or phone number...">
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-outline" onclick="loadResponses()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 3v6h-6"/></svg>
+        Refresh
+      </button>
+      <button class="btn btn-gold" onclick="exportCSV()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        Export CSV
+      </button>
+      <button class="btn btn-outline" onclick="shareWhatsApp()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        Share On WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table id="responsesTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone Number</th>
+          <th>Attendance</th>
+          <th>Extended Guests</th>
+          <th>Message</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <p>No RSVP responses yet.</p>
+    </div>
+  </div>
+
+  <footer class="note">Responses shown here are stored on this device/browser.</footer>
+</div>
+
+<script>
+  let allResponses = [];
+  let lbDb = null;
+  let lbAuth = null;
+  let usingFirestore = false;
+  let firebaseAppReady = false;
+
+  function isFirebaseConfigured(){
+    return !!(window.LB_FIREBASE_CONFIG && window.LB_FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY");
+  }
+
+  function initFirebaseApp(){
+    if (firebaseAppReady) return true;
+    try{
+      if (isFirebaseConfigured()){
+        firebase.initializeApp(window.LB_FIREBASE_CONFIG);
+        lbDb = firebase.firestore();
+        lbAuth = firebase.auth();
+        firebaseAppReady = true;
+        return true;
+      }
+    } catch(err){
+      console.warn('Firebase not configured yet.', err);
+    }
+    return false;
+  }
+
+  function showLogin(){
+    document.getElementById('loginScreen').style.display = 'block';
+    document.getElementById('dashboardContent').style.display = 'none';
+  }
+
+  function showDashboard(){
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('dashboardContent').style.display = 'block';
+    initBackend();
+  }
+
+  function initAuth(){
+    if (!initFirebaseApp()){
+      // No backend configured yet — nothing to authenticate against,
+      // so fall back to the local-only dashboard (same as before).
+      showDashboard();
+      return;
+    }
+
+    lbAuth.onAuthStateChanged(function(user){
+      if (user) {
+        showDashboard();
+      } else {
+        showLogin();
+      }
+    });
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errorEl = document.getElementById('loginError');
+    errorEl.style.display = 'none';
+
+    const email = window.lbUsernameToEmail(username);
+
+    lbAuth.signInWithEmailAndPassword(email, password)
+      .catch(function(err){
+        errorEl.textContent = 'Incorrect username or password. Please try again.';
+        errorEl.style.display = 'block';
+      });
+  });
+
+  function lbSignOut(){
+    if (lbAuth) {
+      lbAuth.signOut();
+    }
+  }
+
+  function toggleManageUsers(){
+    const panel = document.getElementById('manageUsersPanel');
+    panel.style.display = (panel.style.display === 'none') ? 'block' : 'none';
+  }
+
+  document.getElementById('addUserForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const username = document.getElementById('newUsername').value.trim();
+    const password = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('newPasswordConfirm').value;
+    const msgEl = document.getElementById('addUserMessage');
+
+    function showMessage(text, isError){
+      msgEl.textContent = text;
+      msgEl.style.color = isError ? '#A5453A' : '#4C7A45';
+      msgEl.style.display = 'block';
+    }
+
+    if (!usingFirestore || !firebaseAppReady) {
+      showMessage('The backend isn\'t connected yet, so users can\'t be added.', true);
+      return;
+    }
+    if (password !== confirmPassword) {
+      showMessage('Passwords do not match.', true);
+      return;
+    }
+    if (password.length < 6) {
+      showMessage('Password must be at least 6 characters.', true);
+      return;
+    }
+
+    const email = window.lbUsernameToEmail(username);
+
+    // Use a separate, temporary Firebase app instance to create the
+    // new account so it doesn't sign the current host out.
+    const secondaryApp = firebase.initializeApp(window.LB_FIREBASE_CONFIG, 'Secondary-' + Date.now());
+    const secondaryAuth = secondaryApp.auth();
+
+    secondaryAuth.createUserWithEmailAndPassword(email, password)
+      .then(function(){
+        return secondaryAuth.signOut().then(function(){
+          return secondaryApp.delete();
+        });
+      })
+      .then(function(){
+        showMessage('User "' + username + '" was added successfully.', false);
+        document.getElementById('addUserForm').reset();
+      })
+      .catch(function(err){
+        secondaryApp.delete().catch(function(){});
+        let text = 'Could not add user. Please try again.';
+        if (err.code === 'auth/email-already-in-use') {
+          text = 'That username is already taken.';
+        } else if (err.code === 'auth/weak-password') {
+          text = 'Password must be at least 6 characters.';
+        }
+        showMessage(text, true);
+      });
+  });
+
+  function initBackend(){
+    const badge = document.getElementById('statusBadge');
+    if (usingFirestore || (firebaseAppReady && lbDb)) {
+      usingFirestore = true;
+      badge.textContent = 'Connected — showing live responses from all guests';
+      badge.className = 'status-badge status-live';
+      listenToFirestore();
+      return;
+    }
+    usingFirestore = false;
+    badge.textContent = 'Backend not set up — showing responses saved on this device only';
+    badge.className = 'status-badge status-local';
+    loadFromLocalStorage();
+  }
+
+  function listenToFirestore(){
+    lbDb.collection('rsvps').orderBy('submittedAt', 'desc').onSnapshot(function(snapshot){
+      allResponses = snapshot.docs.map(doc => Object.assign({ id: doc.id }, doc.data()));
+      renderTable(filterResponses());
+      renderStats(allResponses);
+    }, function(err){
+      console.error('Firestore listener error:', err);
+    });
+  }
+
+  function loadFromLocalStorage(){
+    allResponses = JSON.parse(localStorage.getItem('lbRsvpResponses') || '[]');
+    allResponses.sort((a,b) => (b.submittedAt || '').localeCompare(a.submittedAt || ''));
+    renderTable(filterResponses());
+    renderStats(allResponses);
+  }
+
+  function renderStats(list){
+    const total = list.length;
+    const attending = list.filter(r => r.attendance === 'yes').length;
+    const declined = list.filter(r => r.attendance === 'no').length;
+    const guestTotal = list.reduce((sum, r) => sum + (parseInt(r.guestCount) || 0), 0);
+
+    document.getElementById('statTotal').textContent = total;
+    document.getElementById('statAttending').textContent = attending;
+    document.getElementById('statDeclined').textContent = declined;
+    document.getElementById('statGuests').textContent = guestTotal;
+  }
+
+  function escapeHtml(str){
+    if(!str) return '';
+    return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function renderTable(list){
+    const body = document.getElementById('tableBody');
+    const empty = document.getElementById('emptyState');
+    const table = document.getElementById('responsesTable');
+
+    if(list.length === 0){
+      table.style.display = 'none';
+      empty.style.display = 'block';
+      return;
+    }
+    table.style.display = 'table';
+    empty.style.display = 'none';
+
+    body.innerHTML = list.map(r => {
+      const attendLabel = r.attendance === 'yes' ? 'Joyfully Accepted' : 'Regretfully Declined';
+      const pillClass = r.attendance === 'yes' ? 'pill-yes' : 'pill-no';
+      const guests = r.attendance === 'yes' ? (r.guestCount || '0') : '—';
+      const message = r.message && r.message.trim()
+        ? `"${escapeHtml(r.message)}"`
+        : '<span class="no-message">No message</span>';
+
+      return `
+        <tr>
+          <td class="name-cell">${escapeHtml(r.name) || '—'}</td>
+          <td>${escapeHtml(r.phone) || '—'}</td>
+          <td><span class="pill ${pillClass}">${attendLabel}</span></td>
+          <td>${guests}</td>
+          <td class="message-cell">${message}</td>
+          <td>
+            <div class="row-actions">
+              <button class="icon-btn" onclick="deleteResponse('${r.id}')" aria-label="Delete">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>`;
+    }).join('');
+  }
+
+  function deleteResponse(id){
+    if(!confirm('Remove this RSVP response?')) return;
+
+    if (usingFirestore){
+      lbDb.collection('rsvps').doc(id).delete().catch(function(err){
+        console.error('Could not delete from Firestore:', err);
+        alert('Could not delete this response. Please try again.');
+      });
+    } else {
+      allResponses = allResponses.filter(r => String(r.id) !== String(id));
+      localStorage.setItem('lbRsvpResponses', JSON.stringify(allResponses));
+      renderTable(filterResponses());
+      renderStats(allResponses);
+    }
+  }
+
+  function filterResponses(){
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    if(!q) return allResponses;
+    return allResponses.filter(r =>
+      (r.name || '').toLowerCase().includes(q) ||
+      (r.phone || '').toLowerCase().includes(q)
+    );
+  }
+
+  document.getElementById('searchInput').addEventListener('input', function(){
+    renderTable(filterResponses());
+  });
+
+  function exportCSV(){
+    const rows = [['Name','Phone Number','Attendance','Extended Guests','Message']];
+    filterResponses().forEach(r => {
+      rows.push([
+        r.name || '',
+        r.phone || '',
+        r.attendance === 'yes' ? 'Joyfully Accepted' : 'Regretfully Declined',
+        r.attendance === 'yes' ? (r.guestCount || '0') : '0',
+        r.message || ''
+      ]);
+    });
+    const csv = rows.map(row =>
+      row.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')
+    ).join('\n');
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'lesego-bonolo-rsvp-responses.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // ===== Share via WhatsApp (host-only, since this page requires login) =====
+  function shareWhatsApp(){
+    const text = encodeURIComponent("Tap to view full invitation\nhttps://lesego-bonolo-rsvp.netlify.app/");
+    window.open(`https://wa.me/?text=${text}`, '_blank');
+  }
+
+  function loadResponses(){
+    if (usingFirestore){
+      // Firestore listener keeps things live already; this just
+      // reassures the host that a manual refresh works too.
+      renderTable(filterResponses());
+    } else {
+      loadFromLocalStorage();
+    }
+  }
+
+  initAuth();
+</script>
+
+</body>
+</html>

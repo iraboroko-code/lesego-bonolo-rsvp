@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF6EC">
+<title>Lesego & Bonolo's Confirmation & Sweet 16</title>
+
+<!-- ============ LINK PREVIEW / SHARE THUMBNAIL ============ -->
+<meta property="og:title" content="You Are Invited — Confirmation Ceremony & Sweet 16 of Lesego & Bonolo">
+<meta property="og:description" content="Tap to view full invitation">
+<meta property="og:image" content="https://lesego-bonolo-rsvp.netlify.app/thumbnail.jpg">
+<meta property="og:url" content="https://lesego-bonolo-rsvp.netlify.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="You Are Invited — Confirmation Ceremony & Sweet 16 of Lesego & Bonolo">
+<meta name="twitter:description" content="Tap to view full invitation">
+<meta name="twitter:image" content="https://lesego-bonolo-rsvp.netlify.app/thumbnail.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Tenor+Sans&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory: #FAF6EC;
+    --cream: #F3ECDA;
+    --champagne: #E8D9B5;
+    --gold-deep: #A57F35;
+    --gold: #C49A4E;
+    --gold-light: #E1C387;
+    --ink: #2B2620;
+    --ink-soft: #FAF6EC;
+    --line: rgba(165,127,53,0.32);
+    --shadow: rgba(70,52,18,0.16);
+    --serif: 'Playfair Display', serif;
+    --script: 'Mrs Saint Delafield', cursive;
+    --body: 'Tenor Sans', sans-serif;
+    --accent-serif: 'Cormorant Garamond', serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .page{
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(222,196,135,0.35) 0%, transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(222,196,135,0.28) 0%, transparent 45%),
+      linear-gradient(180deg, #FCF9F2 0%, #F8F1E3 50%, #FBF7EF 100%);
+  }
+
+  /* ===== Texture overlay (marble veins via subtle layered gradients) ===== */
+  .page::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(157,124,51,0.025) 0px, transparent 2px, transparent 60px),
+      repeating-linear-gradient(35deg, rgba(157,124,51,0.02) 0px, transparent 2px, transparent 90px);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  section{ position:relative; z-index:1; padding: 56px 28px; }
+
+  section.framed{ padding: 40px 22px; }
+  .framed{
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin: 16px 14px;
+  }
+
+  .gold-text{
+    background: linear-gradient(160deg, #B8923F 0%, #D4AD66 50%, #B8923F 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--gold);
+  }
+
+  .eyebrow{
+    font-family: var(--body);
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align:center;
+    line-height: 1.8;
+  }
+
+  .divider{
+    width: 60px;
+    height: 1px;
+    margin: 14px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .ink-text{ color: var(--ink); }
+
+  .small-cross{
+    display:block;
+    margin: 0 auto 18px;
+    width: 20px;
+  }
+
+  .ornament{
+    display:block;
+    margin: 22px auto 0;
+    width: 64px;
+    opacity: 0.9;
+  }
+
+  /* ===================== HEADER / ENVELOPE ===================== */
+  .nav-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 18px 24px 0;
+  }
+  .nav-pill{
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    background: rgba(255,255,255,0.5);
+    display:flex; align-items:center; gap:6px;
+  }
+
+  .envelope-section{ padding-top: 26px; text-align:center; }
+
+  .envelope-section h1{
+    font-family: var(--serif);
+    font-weight:600;
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+  }
+  .envelope-section .lead{
+    font-family: var(--body);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .envelope{
+    position: relative;
+    margin: 38px auto 0;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1 / 0.62;
+  }
+  .envelope-body{
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, #FFFDF8 0%, #F6EFDD 100%);
+    border-radius: 4px;
+    box-shadow:
+      0 18px 40px -10px var(--shadow),
+      0 2px 0 rgba(255,255,255,0.8) inset;
+    border: 1px solid var(--line);
+  }
+  .ribbon-x{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    z-index:2;
+  }
+  .flap{
+    position:absolute; top:0; left:0; width:100%; height:62%;
+    background: linear-gradient(160deg, #FAF4E5 0%, #EFE3C6 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    box-shadow: 0 8px 18px -8px rgba(80,60,20,0.25);
+    border-radius: 4px 4px 0 0;
+  }
+  .flap::after{
+    content:'';
+    position:absolute; left:6%; right:6%; top:6%;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+  .seal{
+    position:absolute; top:50%; left:50%;
+    transform: translate(-50%,-50%);
+    width: 96px; height: 96px;
+    z-index:3;
+  }
+  .seal svg{ width:100%; height:100%; filter: drop-shadow(0 6px 10px rgba(120,90,30,0.45)); }
+
+  .invitation-quote{
+    margin-top: 34px;
+    font-family: var(--accent-serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--gold-deep);
+    line-height: 1.5;
+  }
+
+  /* ===================== HERO MEDIA (9:16 VIDEO) ===================== */
+  .hero-media-section{ padding: 0; text-align:center; }
+
+  .hero-portrait{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 858 / 1722;
+    overflow: hidden;
+    background: #12100c;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .hero-video{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit: cover;
+    display:block;
+    background:#12100c;
+  }
+  .tap-overlay{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.45));
+    transition: opacity 0.4s ease;
+  }
+  .tap-overlay.hidden{ opacity:0; pointer-events:none; }
+  .tap-circle{
+    width:64px; height:64px;
+    border-radius:50%;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.65);
+    display:flex; align-items:center; justify-content:center;
+    backdrop-filter: blur(2px);
+  }
+  .tap-circle svg{ width:24px; height:24px; margin-left:3px; }
+  .tap-overlay span{
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #F5EFDE;
+  }
+  .below-media{ padding: 34px 28px 0; }
+
+  /* ===================== HERO (legacy, unused sections kept for reference) ===================== */
+  .hero-section{ text-align:center; padding-top: 48px; }
+
+  .church-logo{
+    width: 86px; height: 86px;
+    margin: 0 auto;
+  }
+  .church-name{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    color: var(--ink);
+  }
+  .church-sub{
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .invite-line{
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 30px;
+  }
+  .hero-title{
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.1;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+  .hero-title .of{
+    display:block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ink-soft);
+    font-family: var(--body);
+    font-weight: 400;
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+
+  .photo-frame{
+    position: relative;
+    margin: 30px auto 0;
+    width: 100%;
+    max-width: 340px;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 3/3.6;
+    background:
+      radial-gradient(circle at 50% 20%, rgba(222,196,135,0.5), transparent 60%),
+      linear-gradient(160deg, #efe6cf, #e3d3a6 60%, #d8c290);
+    border: 1px solid var(--line);
+    box-shadow: 0 22px 45px -14px var(--shadow);
+  }
+  .photo-frame .frame-label{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; gap:10px; padding: 24px;
+  }
+  .frame-label .icon{ width:46px; height:46px; opacity:0.55; }
+  .frame-label p{
+    font-family: var(--accent-serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold-deep);
+    line-height:1.5;
+  }
+  .frame-label span{
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .names{
+    margin-top: 26px;
+    font-family: var(--script);
+    font-size: 38px;
+    line-height: 1.3;
+  }
+  .names .amp{
+    display:block;
+    font-family: var(--script);
+    font-size: 24px;
+    color: var(--ink-soft);
+    margin: -4px 0;
+  }
+
+  .scripture{
+    margin: 28px auto 0;
+    max-width: 280px;
+    font-family: var(--accent-serif);
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .scripture .ref{
+    display:block;
+    margin-top: 8px;
+    font-family: var(--body);
+    font-style: normal;
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+  }
+
+  /* ===================== COUNTDOWN ===================== */
+  .countdown-card{
+    margin: 38px auto 0;
+    max-width: 360px;
+    background: linear-gradient(180deg, #FFFDF7, #F4EAD3);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 14px;
+    box-shadow: 0 14px 30px -12px var(--shadow);
+  }
+  .countdown-title{
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align:center;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .countdown-grid{
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 8px;
+  }
+  .countdown-grid .unit{ text-align:center; }
+  .countdown-grid .num{
+    font-family: var(--serif);
+    font-weight:700;
+    font-size: 26px;
+    color: var(--gold-deep);
+  }
+  .countdown-grid .lbl{
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .countdown-grid .sep{
+    align-self:center;
+    color: var(--gold);
+    font-size: 18px;
+  }
+
+  /* ===================== DATE CALENDAR ===================== */
+  .date-sub{
+    text-align:center;
+    font-family: var(--accent-serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--gold-deep);
+    margin: -18px 0 26px;
+  }
+  .calendar-card{
+    max-width: 340px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #FFFDF7, #F6EEDA);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 16px 24px;
+    box-shadow: 0 14px 30px -14px var(--shadow);
+  }
+  .cal-grid{
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 12px;
+  }
+  .cal-grid .cal-head{
+    font-size: 10.5px;
+    font-weight:700;
+    letter-spacing: 0.5px;
+    text-align:center;
+    color: var(--ink);
+  }
+  .cal-grid .cal-day{
+    text-align:center;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .cal-grid .cal-day.sun{ color: var(--gold-deep); font-weight:600; }
+  .cal-grid .cal-day.empty{ visibility:hidden; }
+  .cal-grid .cal-day.chosen{
+    display:flex; align-items:center; justify-content:center;
+    width: 26px; height: 26px;
+    margin: -6px auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+    color: #fff;
+  }
+  .cal-grid .cal-day.chosen svg{ width:13px; height:13px; }
+
+  .date-image{
+    display:block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  /* ===================== TIME DISPLAY ===================== */
+  .time-display{
+    text-align:center;
+    font-family: var(--serif);
+    font-weight:700;
+    font-size: 44px;
+    color: var(--ink);
+    letter-spacing: 1px;
+    margin: -6px 0 24px;
+  }
+
+  /* ===================== ADDRESS BLOCK ===================== */
+  .address-block{
+    text-align:center;
+    font-size: 13.5px;
+    font-weight:600;
+    line-height: 1.9;
+    color: var(--ink);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .address-note{
+    text-align:center;
+    font-size: 11.5px;
+    font-weight:600;
+    line-height: 1.8;
+    color: var(--gold-deep);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  /* ===================== DTV DARK BLOCK ===================== */
+  .dtv-dark{
+    position: relative;
+    background-color: #0A0A0A;
+    background-image: url('Bg_1.png');
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: contain;
+    background-attachment: fixed;
+    overflow: hidden;
+  }
+  .dtv-dark section{ position: relative; z-index: 1; }
+  .dtv-dark .section-title{ color: var(--gold); }
+  .dtv-dark .divider{ background: linear-gradient(90deg, transparent, var(--gold-light), transparent); }
+  .dtv-dark .date-sub{ color: var(--gold-light); }
+  .dtv-dark .time-display{ color: #F7F3E8; }
+  .dtv-dark .countdown-title{ color: #F7F3E8; }
+  .dtv-dark .countdown-grid .num{ color: #F7F3E8; }
+  .dtv-dark .countdown-grid .lbl{ color: #D9D2C2; }
+  .dtv-dark .address-block{ color: #F7F3E8; }
+  .dtv-dark .address-note{ color: var(--gold-light); }
+  .dtv-dark .eyebrow{ color: #D9D2C2; }
+  .dtv-dark .t-year{ color: var(--gold-light); }
+  .dtv-dark .t-text{ color: #E7E1D3; }
+  .dtv-dark .order-label{ color: #F7F3E8; }
+  .dtv-dark .order-row{ border-bottom-color: rgba(245,240,228,0.18); }
+  .dtv-dark .gift-text p{ color: #E7E1D3; }
+  .dtv-dark .gift-option{ color: #F7F3E8; }
+  .dtv-dark .rsvp-deadline{ color: #E7E1D3; }
+  .dtv-dark .field label{ color: #D9D2C2; }
+  .dtv-dark .form-success p{ color: #E7E1D3; }
+  .dtv-dark .form-success h4{ color: #F7F3E8; }
+  .dtv-dark .blessing-section p.lead{ color: #F7F3E8; }
+  .dtv-dark .quote-card{ background: rgba(255,253,247,0.88); }
+  .dtv-dark .quote-card p{ color: var(--ink); }
+
+  .calendar-card{
+    max-width: 340px;
+    margin: 0 auto;
+    position: relative;
+    background: transparent;
+    border: 1.5px solid rgba(245,240,228,0.9);
+    border-radius: 22px;
+    padding: 20px 16px 24px;
+  }
+  .cal-grid .cal-head{ color: #F7F3E8; }
+  .cal-grid .cal-day{ color: #F7F3E8; }
+  .cal-grid .cal-day.sun{ color: var(--gold-light); }
+  .cal-grid .cal-day.chosen{ background: #F7F3E8; }
+  .cal-grid .cal-day.chosen svg{ fill: var(--gold-deep) !important; }
+
+  .countdown-bare{
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    align-items:center;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .countdown-bare .sep{ text-align:center; color: var(--gold-light); font-size: 22px; }
+  .countdown-bare .unit{ text-align:center; }
+  .countdown-bare .num{
+    font-family: var(--serif);
+    font-weight:700;
+    font-size: 30px;
+    color: #F7F3E8;
+  }
+  .countdown-bare .lbl{
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #D9D2C2;
+    margin-top: 4px;
+  }
+
+  .btn-outline{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width: 100%;
+    max-width: 300px;
+    margin: 22px auto 0;
+    background: transparent;
+    color: #F7F3E8;
+    border: 1px solid rgba(245,240,228,0.9);
+    border-radius: 30px;
+    padding: 14px 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor:pointer;
+    font-family: var(--body);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-outline:hover{ background: rgba(245,240,228,0.08); transform: translateY(-2px); }
+  .btn-outline svg{ width:14px; height:14px; }
+
+  .corner-flourish{
+    position:absolute;
+    width: 88px; height: 88px;
+    opacity: 0.9;
+    pointer-events:none;
+    z-index: 0;
+  }
+  .corner-flourish.tl{ top: -6px; left: 4px; }
+  .corner-flourish.tr{ top: -6px; right: 4px; transform: scaleX(-1); }
+  .corner-flourish.bl{ bottom: 4px; left: 4px; }
+  .corner-flourish.br{ bottom: 4px; right: 4px; transform: scaleX(-1); }
+
+  /* ===================== SECTION TITLES ===================== */
+  .section-title{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 22px;
+    text-align:center;
+    letter-spacing: 0.5px;
+  }
+  .title-image{
+    display:inline-block;
+    height: 90px;
+    width: auto;
+    max-width: 90%;
+  }
+  .section-head{ text-align:center; margin-bottom: 34px; }
+  .section-head .mini-heart{
+    width: 13px;
+    margin: 8px auto 6px;
+    display:block;
+    opacity: 0.85;
+  }
+
+  /* ===================== TIMELINE / OUR STORY ===================== */
+  .timeline{
+    margin-top: 30px;
+    position: relative;
+    padding-left: 4px;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute; left:23px; top:8px; bottom:8px;
+    width:1px;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold), var(--gold-light));
+    opacity:0.6;
+  }
+  .t-item{
+    display:flex; gap:18px;
+    margin-bottom: 30px;
+    position: relative;
+  }
+  .t-item:last-child{ margin-bottom:0; }
+  .t-icon{
+    flex-shrink:0;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: var(--ivory);
+    display:flex; align-items:center; justify-content:center;
+    z-index:1;
+  }
+  .t-icon svg{ width:20px; height:20px; stroke: var(--gold-deep); }
+  .t-year{
+    font-family: var(--serif);
+    font-weight:700;
+    font-size: 17px;
+    color: var(--gold-deep);
+  }
+  .t-text{
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .quote-card{
+    margin-top: 36px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 22px;
+    text-align:center;
+    background: rgba(255,255,255,0.4);
+  }
+  .quote-card .mark{ font-size:30px; color: var(--gold); font-family: var(--serif); line-height:0.4; }
+  .quote-card p{
+    font-family: var(--accent-serif);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 6px 0 8px;
+  }
+  .quote-card .ref{
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ===================== STORY PHOTO + VERSE OVERLAY ===================== */
+  .story-photo{
+    position: relative;
+    margin-top: 34px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 44px -16px var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .story-photo img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  .story-verse{
+    position:absolute; left:0; right:0; bottom:0;
+    padding: 34px 22px 22px;
+    text-align:center;
+    background: linear-gradient(180deg, rgba(15,12,7,0) 0%, rgba(15,12,7,0.5) 45%, rgba(15,12,7,0.82) 100%);
+  }
+  .story-verse .mark{
+    font-size: 26px;
+    color: var(--gold-light);
+    font-family: var(--serif);
+    line-height: 0.4;
+  }
+  .story-verse p{
+    font-family: var(--accent-serif);
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1.5;
+    margin: 8px 0 60px;
+    color: #FBF7EF;
+  }
+  .story-verse .ref{
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  /* ===================== CELEBRATION / INFO CARD ===================== */
+  .info-card{
+    margin-top: 30px;
+    background: linear-gradient(180deg, #FFFDF7, #F6EEDA);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 26px 22px;
+    box-shadow: 0 14px 30px -14px var(--shadow);
+  }
+  .info-row{
+    display:flex; gap:16px; align-items:flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(157,124,51,0.18);
+  }
+  .info-row:last-child{ border-bottom:none; padding-bottom:0; }
+  .info-row:first-child{ padding-top:0; }
+  .info-icon{
+    flex-shrink:0;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .info-icon svg{ width:18px; height:18px; stroke:#fff; fill:none; }
+  .info-label{
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 3px;
+  }
+  .info-value{
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .info-value.minister{ color: var(--gold-deep); font-style: italic; font-family: var(--accent-serif); font-size: 15px;}
+
+  .btn-dark{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width: 100%;
+    margin-top: 22px;
+    background: linear-gradient(180deg, #2A2520, #161310);
+    color: var(--gold-light);
+    border: 1px solid rgba(222,196,135,0.4);
+    border-radius: 30px;
+    padding: 14px 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor:pointer;
+    font-family: var(--body);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-dark:hover{ transform: translateY(-2px); box-shadow: 0 10px 22px -8px rgba(0,0,0,0.35); }
+  .btn-dark svg{ width:14px; height:14px; }
+
+  /* ===================== DRESS CODE ===================== */
+  .dress-line{
+    text-align:center;
+    font-family: var(--accent-serif);
+    font-style: italic;
+    font-size: 19px;
+    color: #F7F3E8;
+    margin-bottom: 16px;
+  }
+  .dress-theme{
+    text-align:center;
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    line-height: 1.9;
+    margin-bottom: 30px;
+  }
+  .dress-swatches{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 26px;
+  }
+  .swatch{
+    width: 40px; height: 40px;
+    box-shadow: 0 8px 16px -8px rgba(0,0,0,0.6);
+    border: 1px solid rgba(245,240,228,0.45);
+  }
+  .swatch.circle{ border-radius: 50%; }
+  .swatch.square{ border-radius: 6px; }
+  .swatch.diamond{ border-radius: 4px; transform: rotate(45deg); }
+  .swatch.black{ background: #101010; }
+  .swatch.white{ background: #FBF9F3; }
+  .swatch.gold{ background: linear-gradient(135deg, var(--gold-light), var(--gold-deep)); }
+
+  /* ===================== GIFT MODAL ===================== */
+  .gift-btn-row{ display:flex; gap: 12px; margin-top: 22px; }
+  .gift-btn{ margin-top:0; flex:1; }
+
+  .modal-overlay{
+    display:none;
+    position:fixed; inset:0;
+    background: rgba(6,5,3,0.82);
+    z-index: 999;
+    align-items:center; justify-content:center;
+    padding: 26px;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-card{
+    position:relative;
+    width:100%;
+    max-width: 340px;
+    max-height: 78vh;
+    overflow-y:auto;
+    background: linear-gradient(180deg, #FFFDF7, #F6EEDA);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 32px 24px 26px;
+    box-shadow: 0 24px 60px -14px rgba(0,0,0,0.6);
+  }
+  .modal-close{
+    position:absolute; top:12px; right:12px;
+    width: 28px; height: 28px;
+    border-radius:50%;
+    border:none;
+    background: rgba(165,127,53,0.14);
+    color: var(--gold-deep);
+    font-size: 18px;
+    line-height:1;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .modal-sub{
+    text-align:center;
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 2px;
+  }
+  .modal-title{
+    font-family: var(--serif);
+    font-weight:600;
+    font-size: 22px;
+    text-align:center;
+    color: var(--gold-deep);
+    margin-bottom: 18px;
+  }
+  .wishlist{ list-style:none; padding:0; margin:0; }
+  .wishlist li{
+    display:flex; align-items:center; gap:10px;
+    padding: 11px 2px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .wishlist li:hover{ color: var(--gold-deep); }
+  .wishlist li:last-child{ border-bottom:none; }
+  .wishlist li svg{ width:15px; height:15px; stroke: var(--gold-deep); flex-shrink:0; }
+  .wishlist li .item-chevron{
+    margin-left:auto; width:13px; height:13px;
+    stroke: var(--ink-soft); opacity:0.6; flex-shrink:0;
+  }
+
+  /* ===== Gift item image modal ===== */
+  .gift-item-modal-card{ max-width: 340px; text-align:center; }
+  .gift-item-photo-frame{
+    width:100%;
+    border-radius: 14px;
+    overflow:hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 16px 34px -14px var(--shadow);
+    margin-top: 4px;
+    background: linear-gradient(160deg, #efe6cf, #ddc998);
+    min-height: 180px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .gift-item-photo-frame img{
+    display:block; width:100%; height:auto;
+  }
+  .gift-item-photo-frame .photo-placeholder{
+    padding: 46px 20px;
+    text-align:center;
+    color: var(--ink-soft);
+  }
+  .gift-item-photo-frame .photo-placeholder svg{
+    width:30px; height:30px; stroke: var(--gold-deep); margin-bottom:10px;
+  }
+  .gift-item-photo-frame .photo-placeholder p{
+    font-family: var(--accent-serif); font-style:italic; font-size:13.5px;
+  }
+  .gift-item-name{
+    font-family: var(--accent-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink);
+    margin-top: 14px;
+  }
+
+  /* ===================== ORDER OF SERVICE ===================== */
+  .order-list{ margin-top: 30px; }
+  .order-row{
+    display:flex; align-items:center; gap:14px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(157,124,51,0.15);
+  }
+  .order-row:last-child{ border-bottom:none; }
+  .order-time{
+    flex-shrink:0;
+    background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+    color: #fff;
+    font-size: 10.5px;
+    letter-spacing: 0.5px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-family: var(--body);
+    white-space: nowrap;
+  }
+  .order-label{ font-size: 13.5px; color: var(--ink); flex:1; }
+  .order-icon{ width:18px; height:18px; stroke: var(--gold-deep); flex-shrink:0; }
+
+  /* ===================== GIFTS ===================== */
+  .gifts-layout{
+    display:flex; gap: 22px; align-items: flex-start;
+    margin-top: 30px;
+  }
+  .candle{
+    flex-shrink:0;
+    width: 110px;
+  }
+  .gift-text{ flex:1; }
+  .gift-text p{
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  .gift-option{
+    display:flex; align-items:center; gap:10px;
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .gift-option svg{ width:17px; height:17px; stroke: var(--gold-deep); }
+
+  .gifts-photo{
+    position: relative;
+    margin-top: 30px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 44px -16px var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .gifts-photo img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+
+  /* ===================== GALLERY ===================== */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-top: 30px;
+  }
+  .gallery-grid .g-frame{
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(222,196,135,0.45), transparent 65%),
+      linear-gradient(160deg, #efe6cf, #ddc998);
+    border: 1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .gallery-grid .g-frame svg{ width:22px; height:22px; stroke: var(--gold-deep); opacity:0.7; }
+
+  .gallery-modal-card{ max-width: 380px; }
+  .gallery-modal-grid{
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    margin-top: 6px;
+  }
+  .gallery-modal-grid img{
+    display:block;
+    width:100%;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px -12px var(--shadow);
+    border: 1px solid var(--line);
+  }
+
+  /* ===================== RSVP ===================== */
+  .rsvp-form{ margin-top: 30px; }
+  .field{ margin-bottom: 16px; }
+  .field label{
+    display:flex; align-items:center; gap:8px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 7px;
+  }
+  .field label svg{ width:14px; height:14px; stroke: var(--gold-deep); }
+  .field input, .field select, .field textarea{
+    width:100%;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.6);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: var(--body);
+    font-size: 13.5px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(189,154,79,0.18);
+  }
+  .field textarea{ resize: vertical; min-height: 70px; }
+
+  .rsvp-deadline{
+    text-align:center;
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .rsvp-deadline strong{ color: var(--gold-deep); display:block; margin-top:2px; font-family: var(--accent-serif); font-style:italic; font-size:14px;}
+
+  .form-success{
+    display:none;
+    text-align:center;
+    padding: 30px 10px;
+  }
+  .form-success svg{ width:48px; height:48px; stroke: var(--gold-deep); margin-bottom:14px; }
+  .form-success h4{ font-family: var(--serif); font-size:20px; margin-bottom:8px; }
+  .form-success p{ font-size:13px; color: var(--ink-soft); }
+
+  /* ===================== BLESSING ===================== */
+  .blessing-section{
+    text-align:center;
+    position: relative;
+    border: none;
+    margin: 16px 14px;
+    border-radius: 18px;
+    overflow: hidden;
+    padding: 90px 26px;
+    background-image:
+      linear-gradient(180deg, rgba(12,10,6,0.32) 0%, rgba(12,10,6,0.5) 55%, rgba(12,10,6,0.68) 100%),
+      url('thanks.png');
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 20px 44px -16px var(--shadow);
+  }
+  .blessing-section p.lead{
+    font-family: var(--accent-serif);
+    font-size: 17px;
+    line-height: 1.6;
+    color: #FBF7EF;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .blessing-section .shout{
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-top: 18px;
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer{
+    background: linear-gradient(180deg, #1C1813, #0F0D0A);
+    padding: 22px 20px 26px;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .foot-item{
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    flex:1;
+    text-align:center;
+  }
+  .foot-item svg{ width:20px; height:20px; stroke: var(--gold-light); }
+  .foot-item span{
+    font-size: 8.5px;
+    letter-spacing: 0.8px;
+    color: var(--gold-light);
+    line-height:1.3;
+  }
+  .foot-divider{ width:1px; height:34px; background: rgba(222,196,135,0.25); }
+  .qr-box{
+    width: 38px; height: 38px;
+    background: #fff;
+    border-radius: 4px;
+    margin: 0 auto 6px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .qr-box svg{ width:30px; height:30px; stroke:#161310; }
+
+  .lily-corner{
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    width: 130px;
+    opacity: 0.9;
+    pointer-events: none;
+    z-index: 0;
+  }
+  section.framed{ position: relative; overflow: hidden; }
+
+  @media (max-width: 380px){
+    section{ padding: 46px 20px; }
+    .hero-title{ font-size: 30px; }
+    .names{ font-size: 33px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="goldFlourish" viewBox="0 0 100 100">
+      <g fill="none" stroke="#C49A4E" stroke-width="1.4">
+        <path d="M4 4 C4 30 14 46 40 50" />
+        <path d="M4 4 C30 4 46 14 50 40" />
+        <path d="M10 10 C10 28 20 38 38 42" opacity="0.7"/>
+        <path d="M10 10 C28 10 38 20 42 38" opacity="0.7"/>
+        <path d="M14 30 C20 34 24 40 26 48" opacity="0.6"/>
+        <path d="M30 14 C34 20 40 24 48 26" opacity="0.6"/>
+      </g>
+      <g fill="#C49A4E">
+        <circle cx="6" cy="6" r="3.2"/>
+        <path d="M22 44 C18 40 18 34 22 31 C26 34 26 40 22 44 Z"/>
+        <path d="M44 22 C40 18 34 18 31 22 C34 26 40 26 44 22 Z"/>
+      </g>
+      <g fill="#FBF8F0" stroke="#D8C9A3" stroke-width="0.6">
+        <circle cx="46" cy="46" r="7"/>
+        <circle cx="34" cy="50" r="5"/>
+        <circle cx="50" cy="34" r="5"/>
+      </g>
+      <circle cx="46" cy="46" r="2.4" fill="#C49A4E"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="page">
+
+  <!-- ============ NAV ============ -->
+  <div class="nav-row">
+    <div class="nav-pill" onclick="openHostLoginModal()" style="cursor:pointer;" role="button" aria-label="Host Login">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+      Host
+    </div>
+    <div class="nav-pill" id="musicToggle" onclick="toggleMusic()" style="cursor:pointer;" role="button" aria-label="Play or pause background music">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="musicIconOn"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="musicIconOff" style="display:none;"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+    </div>
+  </div>
+
+  <!-- ============ HERO MEDIA (9:16 / 1080x1722 VIDEO) ============ -->
+  <section class="hero-media-section">
+    <div class="hero-portrait" id="heroPortrait">
+      <video class="hero-video" id="heroVideo" src="bonego_1.mp4" poster="hero-poster.jpg" playsinline preload="metadata" loop></video>
+      <audio id="bgMusic" src="music/background-music.mp3" loop preload="auto"></audio>
+      <div class="tap-overlay" id="tapOverlay">
+        <div class="tap-circle">
+          <svg viewBox="0 0 24 24" fill="#F5EFDE"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <span>Tap To Play</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DATE / TIME / CHURCH / VENUE (DARK) ============ -->
+  <div class="dtv-dark">
+
+  <!-- ============ DATE ============ -->
+  <section>
+    <div class="section-head">
+      <h3 class="section-title"><img class="title-image" src="date.png" alt="Date"></h3>
+      <div class="divider"></div>
+    </div>
+
+    <img class="date-image" src="calendar.png" alt="29 November 2026">
+  </section>
+
+  <!-- ============ TIME ============ -->
+  <section>
+    <div class="section-head">
+      <h3 class="section-title"><img class="title-image" src="time.png" alt="Time"></h3>
+      <div class="divider"></div>
+    </div>
+    <p class="time-display">14 : 00 PM</p>
+    <div class="divider" style="margin-bottom:22px;"></div>
+
+    <p class="countdown-title">Countdown To The Big Day</p>
+    <div class="countdown-bare" id="countdown">
+      <div class="unit"><div class="num" id="cd-days">--</div><div class="lbl">Days</div></div>
+      <div class="sep">|</div>
+      <div class="unit"><div class="num" id="cd-hours">--</div><div class="lbl">Hrs</div></div>
+      <div class="sep">|</div>
+      <div class="unit"><div class="num" id="cd-mins">--</div><div class="lbl">Min</div></div>
+      <div class="sep">|</div>
+      <div class="unit"><div class="num" id="cd-secs">--</div><div class="lbl">Sec</div></div>
+    </div>
+
+    <button class="btn-outline" onclick="addToCalendar()">
+      Add To Calendar
+    </button>
+  </section>
+
+  <!-- ============ THE CHURCH ============ -->
+  <section>
+    <div class="section-head">
+      <h3 class="section-title"><img class="title-image" src="church.png" alt="The Church"></h3>
+      <div class="divider"></div>
+    </div>
+    <p class="address-block">urcsa Pokello<br>588 Mosoeu Street<br>Tsolo Section<br>Katlehong</p>
+    <button class="btn-outline" onclick="window.open('https://www.google.com/maps/place/Pokello+Church/@-26.3426777,28.1543165,1549a,90y,317.39h,93.45t/data=!3m7!1e1!3m5!1sXOHNlb3rFhHK_M8XzKJWWg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3.4539717736292346%26panoid%3DXOHNlb3rFhHK_M8XzKJWWg%26yaw%3D317.38635011416227!7i16384!8i8192!4m9!1m2!2m1!1sURCSA+POKELLO+588+MOSOEU+STREET+TSOLO+SECTION+KATLEHONG!3m5!1s0x1e951b794f017779:0x3d947be0bc07011a!8m2!3d-26.3424396!4d28.1541783!16s%2Fg%2F11bt_hk16y?entry=ttu&g_ep=EgoyMDI2MDcyMS4wIKXMDSoASAFQAw%3D%3D')">
+      View Location
+    </button>
+  </section>
+
+  <!-- ============ THE VENUE ============ -->
+  <section style="padding-bottom:53px;">
+    <div class="section-head">
+      <h3 class="section-title"><img class="title-image" src="venue.png" alt="The Venue"></h3>
+      <div class="divider"></div>
+    </div>
+    <p class="address-block">10 Mphike Street<br>Mokoena Section<br>Katlehong</p>
+    <p class="address-note">Opposite Mpomtsheng<br>Secondary School</p>
+    <button class="btn-outline" onclick="window.open('https://www.google.com/maps/place/10+Mphike+St,+Mokoena,+Katlehong,+1432/@-26.3497434,28.1552131,246m/data=!3m1!1e3!4m9!1m2!2m1!1s10+Mpkike+street+mokoena+section+Katlehong!3m5!1s0x1e951c81b3785725:0xe68c3dc0ec183000!8m2!3d-26.349777!4d28.1559797!16s%2Fg%2F11lmp5jcyz?entry=ttu&g_ep=EgoyMDI2MDcyMS4wIKXMDSoASAFQAw%3D%3D')">
+      View Location
+    </button>
+    <!-- <svg class="corner-flourish bl"><use href="#goldFlourish"/></svg>
+    <svg class="corner-flourish br"><use href="#goldFlourish"/></svg> -->
+  </section>
+
+  <!-- ============ DRESS CODE ============ -->
+  <section>
+    <div class="section-head">
+      <h3 class="section-title"><img class="title-image" src="dress.png" alt="Dress Code"></h3>
+      <div class="divider"></div>
+    </div>
+    <p class="dress-line">Formal &amp; Smart Casual Wear</p>
+    <p class="dress-theme">Theme<br>Black &amp; White<br>With A Touch Of Gold</p>
+    <div class="dress-swatches">
+      <div class="swatch circle black" title="Black"></div>
+      <div class="swatch square white" title="White"></div>
+      <div class="swatch diamond gold" title="Gold"></div>
+    </div>
+  </section>
+
+  <!-- ============ ORDER OF SERVICE ============ -->
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">How The Morning Unfolds</p>
+      <h3 class="section-title"><img class="title-image" src="order.png" alt="Order of Service"></h3>
+      <svg class="mini-heart" viewBox="0 0 24 24" fill="none" stroke="#A57F35" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <div class="divider"></div>
+    </div>
+
+    <div class="order-list">
+      <div class="order-row"><div class="order-time">09:30 AM</div><div class="order-label">Arrival &amp; Welcome</div><svg class="order-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2"/><circle cx="17" cy="7" r="3"/></svg></div>
+      <div class="order-row"><div class="order-time">10:00 AM</div><div class="order-label">Worship &amp; Praise</div><svg class="order-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <div class="order-row"><div class="order-time">10:45 AM</div><div class="order-label">Confirmation Ceremony</div><svg class="order-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v20M5 8h14"/></svg></div>
+      <div class="order-row"><div class="order-time">12:00 PM</div><div class="order-label">Message &amp; Prayer</div><svg class="order-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+      <div class="order-row"><div class="order-time">12:45 PM</div><div class="order-label">Photos</div><svg class="order-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+      <div class="order-row"><div class="order-time">01:30 PM</div><div class="order-label">Fellowship &amp; Lunch</div><svg class="order-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1M6 1v3M10 1v3M14 1v3M2 8h16v6a4 4 0 01-4 4H6a4 4 0 01-4-4z"/></svg></div>
+    </div>
+  </section>
+
+  <!-- ============ OUR STORY ============ -->
+  <section class="framed">
+    <div class="section-head">
+      <p class="eyebrow">A Walk Together</p>
+      <h3 class="section-title"><img class="title-image" src="story.png" alt="Our Story"></h3>
+      <svg class="mini-heart" viewBox="0 0 24 24" fill="none" stroke="#A57F35" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <div class="divider"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div><div class="t-year">2010</div><div class="t-text">We began our journey of faith and sisterhood.</div></div>
+      </div>
+      <div class="t-item">
+        <div class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+        <div><div class="t-year">2023</div><div class="t-text">We grew in faith, learning and serving together.</div></div>
+      </div>
+      <div class="t-item">
+        <div class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2v20M5 8h14"/></svg></div>
+        <div><div class="t-year">2026</div><div class="t-text">Today, we give our lives to Christ and commit to walk in His ways.</div></div>
+      </div>
+    </div>
+
+    <div class="story-photo">
+      <img src="Story_1.png" alt="Lesego and Bonolo">
+      <div class="story-verse">
+        <div class="mark">"</div>
+        <p>For we live by faith,<br>not by sight.</p>
+        <div class="ref">2 Corinthians 5:7</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GIFTS ============ -->
+  <section class="framed">
+    <div class="section-head">
+      <p class="eyebrow">A Gesture Of Love</p>
+      <h3 class="section-title"><img class="title-image" src="gifts.png" alt="Gifts &amp; Contributions"></h3>
+      <svg class="mini-heart" viewBox="0 0 24 24" fill="none" stroke="#A57F35" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <div class="divider"></div>
+    </div>
+
+    <div class="gifts-photo">
+      <img src="gifts_1.png" alt="Gifts & Contributions">
+    </div>
+    <div class="gift-btn-row">
+      <button class="btn-dark gift-btn" onclick="openGiftModal('lesego')">
+        Lesego's List
+      </button>
+      <button class="btn-dark gift-btn" onclick="openGiftModal('bonolo')">
+        Bonolo's List
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ GIFT WISHLIST MODAL ============ -->
+  <div class="modal-overlay" id="giftModal" onclick="if(event.target===this) closeGiftModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeGiftModal()" aria-label="Close">&times;</button>
+      <!--<p class="modal-sub">Wishlist For</p>-->
+      <h4 class="modal-title" id="giftModalTitle">Lesego</h4>
+      <ul class="wishlist" id="giftModalList"></ul>
+    </div>
+  </div>
+
+  <!-- ============ GIFT ITEM IMAGE MODAL ============ -->
+  <div class="modal-overlay" id="giftItemModal" onclick="if(event.target===this) closeGiftItemModal()">
+    <div class="modal-card gift-item-modal-card">
+      <button class="modal-close" onclick="closeGiftItemModal()" aria-label="Close">&times;</button>
+      <p class="modal-sub">Wishlist Item</p>
+      <div class="gift-item-photo-frame" id="giftItemPhotoFrame"></div>
+      <p class="gift-item-name" id="giftItemName"></p>
+    </div>
+  </div>
+
+  <!-- ============ GALLERY ============ -->
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Moments Of Grace</p>
+      <h3 class="section-title"><img class="title-image" src="journey.png" alt="Our Journey"></h3>
+      <svg class="mini-heart" viewBox="0 0 24 24" fill="none" stroke="#A57F35" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <div class="divider"></div>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="g-frame" style="background-image:url('gall_4.png');" onclick="openGalleryModal()"></div>
+      <div class="g-frame" style="background-image:url('gall_1.png');" onclick="openGalleryModal()"></div>
+      <div class="g-frame" style="background-image:url('gall_2.png');" onclick="openGalleryModal()"></div>
+      <div class="g-frame" style="background-image:url('gall_3.png'); background-position: center 30%;" onclick="openGalleryModal()"></div>
+      <div class="g-frame" style="background-image:url('gall_5.png'); background-position: center 70%;" onclick="openGalleryModal()"></div>
+      <div class="g-frame" style="background-image:url('gall_7.png'); background-position: center 70%;" onclick="openGalleryModal()"></div>
+    </div>
+    <button class="btn-dark" onclick="openGalleryModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+      View more
+    </button>
+  </section>
+
+  <!-- ============ GALLERY MODAL ============ -->
+  <div class="modal-overlay" id="galleryModal" onclick="if(event.target===this) closeGalleryModal()">
+    <div class="modal-card gallery-modal-card">
+      <button class="modal-close" onclick="closeGalleryModal()" aria-label="Close">&times;</button>
+      <p class="modal-sub">Moments Of Grace</p>
+      <h4 class="modal-title">Our Gallery</h4>
+      <div class="gallery-modal-grid">
+        <img src="gall_17.png" alt="Our Story">
+        <img src="gall_14.png" alt="Our Gifts">
+        <img src="gall_11.png" alt="Our Blessing">
+        <img src="gall_18.png" alt="Our Blessing">
+        <img src="gall_9.png" alt="Our Blessing">
+        <img src="gall_10.png" alt="Our Blessing">
+        <img src="gall_13.png" alt="Our Blessing">
+        <img src="gall_16.png" alt="Our Blessing">
+        <img src="gall_4.png" alt="Our Blessing">
+        <img src="gall_1.png" alt="Our Blessing">
+        <img src="gall_2.png" alt="Our Blessing">
+        <img src="gall_3.png" alt="Our Blessing">
+        <img src="gall_5.png" alt="Our Blessing">
+        <img src="gall_7.png" alt="Our Blessing">
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RSVP ============ -->
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">We'd Love To Know</p>
+      <h3 class="section-title"><img class="title-image" src="rsvp.png" alt="Kindly RSVP"></h3>
+      <svg class="mini-heart" viewBox="0 0 24 24" fill="none" stroke="#A57F35" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <div class="divider"></div>
+      <p style="font-size:12.5px; color:var(--ink-soft); margin-top:14px; max-width:280px; margin-left:auto; margin-right:auto; line-height:1.6;"><u>Please let us know if you will be joining us on our special day.</u></p>
+    </div>
+
+    <button class="btn-dark" onclick="openRsvpModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      RSVP Now
+    </button>
+
+    <p class="rsvp-deadline">We kindly ask that you RSVP by<strong>15 September 2026</strong></p>
+  </section>
+
+  <!-- ============ RSVP MODAL ============ -->
+  <div class="modal-overlay" id="rsvpModal" onclick="if(event.target===this) closeRsvpModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeRsvpModal()" aria-label="Close">&times;</button>
+      <p class="modal-sub">We'd Love To Know</p>
+      <h4 class="modal-title">Kindly RSVP</h4>
+
+      <form class="rsvp-form" id="rsvpForm">
+        <div class="field">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg> Full Name</label>
+          <input type="text" id="rsvpName" required placeholder="Your full name">
+        </div>
+        <div class="field">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Phone Number</label>
+          <input type="tel" id="rsvpPhone" required placeholder="+27 12 345 6789">
+        </div>
+        <div class="field">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Will You Attend?</label>
+          <select id="rsvpAttendance" required>
+            <option value="" selected disabled>-- Please Select --</option>
+            <option value="yes">Joyfully Accept</option>
+            <option value="no">Regretfully Decline</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Will You Bring A Guest?</label>
+          <select id="rsvpBringGuest" required onchange="toggleGuestCount(this)">
+            <option value="" selected disabled>-- Please Select --</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+        <div class="field" id="guestCountField" style="display:none;">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><circle cx="17" cy="7" r="3.2" opacity="0.7"/><path d="M17 14c2.5 0.3 4.5 2.4 5 5.5" opacity="0.7"/></svg> Number Of Guests</label>
+          <select id="guestCountSelect">
+            <option value="" selected disabled>-- Please Select --</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Message (Optional)</label>
+          <textarea id="rsvpMessage" placeholder="Leave a blessing or note"></textarea>
+        </div>
+        <button type="submit" class="btn-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          Submit RSVP
+        </button>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+        <h4>Thank You</h4>
+        <p>Your RSVP has been received with joy.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONTACT MODAL ============ -->
+  <div class="modal-overlay" id="contactModal" onclick="if(event.target===this) closeContactModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeContactModal()" aria-label="Close">&times;</button>
+      <p class="modal-sub">Need To Know More</p>
+      <h4 class="modal-title">Contact Us</h4>
+      <ul class="wishlist" id="contactModalList"></ul>
+    </div>
+  </div>
+
+  <!-- ============ HOST LOGIN MODAL ============ -->
+  <div class="modal-overlay" id="hostLoginModal" onclick="if(event.target===this) closeHostLoginModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeHostLoginModal()" aria-label="Close">&times;</button>
+      <p class="modal-sub">For The Host Only</p>
+      <h4 class="modal-title">Host Login</h4>
+
+      <form class="rsvp-form" id="hostLoginForm">
+        <div class="field">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg> Username</label>
+          <input type="text" id="hostLoginUsername" required placeholder="e.g. host1">
+        </div>
+        <div class="field">
+          <label><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Password</label>
+          <input type="password" id="hostLoginPassword" required placeholder="••••••••">
+        </div>
+        <p id="hostLoginError" style="font-size:12.5px; color:#A5453A; margin:-6px 0 14px; display:none;"></p>
+        <button type="submit" class="btn-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ BLESSING ============ -->
+  <section class="blessing-section">
+    <p class="lead">We look forward to celebrating this important milestone with you.</p>
+    <p class="shout gold-text">God Bless You!</p>
+    <svg class="ornament" viewBox="0 0 100 30" fill="none" stroke="#E1C387" stroke-width="1">
+      <path d="M10 15h30M60 15h30M40 15c5-8 15-8 20 0c-5 8-15 8-20 0z"/>
+    </svg>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="foot-item" onclick="openHostLoginModal()" style="cursor:pointer;">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+      <span>Share On<br>WhatsApp</span>
+    </div>
+    <div class="foot-divider"></div>
+    <div class="foot-item" onclick="openContactModal()" style="cursor:pointer;">
+      <div class="qr-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <span>Contact Us</span>
+    </div>
+    <div class="foot-divider"></div>
+    <div class="foot-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <span>Made With Love<br>For A Special Day</span>
+    </div>
+  </footer>
+
+  </div>
+
+</div>
+
+<!-- ===== Firebase (RSVP backend) ===== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+  // Initializes Firebase using the config in firebase-config.js.
+  // If that file still has placeholder values, RSVP submissions are
+  // saved to this browser only (localStorage) as a safe fallback.
+  let lbDb = null;
+  let lbAuth = null;
+  let lbFirebaseReady = false;
+  try{
+    if (window.LB_FIREBASE_CONFIG && window.LB_FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY") {
+      firebase.initializeApp(window.LB_FIREBASE_CONFIG);
+      lbDb = firebase.firestore();
+      lbAuth = firebase.auth();
+      lbFirebaseReady = true;
+    }
+  } catch(err){
+    console.warn('Firebase not configured yet, falling back to local storage.', err);
+  }
+</script>
+
+<script>
+  // ===== Tap-to-play hero video + background music =====
+  const bgMusic = document.getElementById('bgMusic');
+  let musicEnabled = true;
+
+  (function(){
+    const portrait = document.getElementById('heroPortrait');
+    const video = document.getElementById('heroVideo');
+    const overlay = document.getElementById('tapOverlay');
+    let started = false;
+    function startVideo(){
+      if(started) return;
+      started = true;
+      video.play();
+      overlay.classList.add('hidden');
+      if(musicEnabled){
+        bgMusic.play().catch(function(err){
+          console.warn('Background music could not autoplay:', err);
+        });
+      }
+    }
+    portrait.addEventListener('click', startVideo);
+    portrait.addEventListener('touchend', function(e){ e.preventDefault(); startVideo(); }, {passive:false});
+    video.addEventListener('click', function(){
+      // Once playing, tapping again toggles play/pause
+      if(!started) return;
+      if(video.paused){ video.play(); } else { video.pause(); }
+    });
+  })();
+
+  // ===== Music play/pause toggle (nav bar button) =====
+  function toggleMusic(){
+    const iconOn = document.getElementById('musicIconOn');
+    const iconOff = document.getElementById('musicIconOff');
+
+    if(bgMusic.paused){
+      musicEnabled = true;
+      bgMusic.play().catch(function(err){
+        console.warn('Could not play background music:', err);
+      });
+      iconOn.style.display = 'block';
+      iconOff.style.display = 'none';
+    } else {
+      musicEnabled = false;
+      bgMusic.pause();
+      iconOn.style.display = 'none';
+      iconOff.style.display = 'block';
+    }
+  }
+
+  // ===== Countdown =====
+  const targetDate = new Date("2026-11-29T14:00:00");
+  function updateCountdown(){
+    const now = new Date();
+    let diff = targetDate - now;
+    const els = {
+      d: document.getElementById('cd-days'),
+      h: document.getElementById('cd-hours'),
+      m: document.getElementById('cd-mins'),
+      s: document.getElementById('cd-secs')
+    };
+    if(diff <= 0){
+      els.d.textContent = '0'; els.h.textContent='0'; els.m.textContent='0'; els.s.textContent='0';
+      return;
+    }
+    const days = Math.floor(diff / (1000*60*60*24));
+    diff -= days*1000*60*60*24;
+    const hours = Math.floor(diff / (1000*60*60));
+    diff -= hours*1000*60*60;
+    const mins = Math.floor(diff / (1000*60));
+    diff -= mins*1000*60;
+    const secs = Math.floor(diff/1000);
+    els.d.textContent = days;
+    els.h.textContent = hours;
+    els.m.textContent = mins;
+    els.s.textContent = secs;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ===== Guest count toggle =====
+  function toggleGuestCount(select){
+    const field = document.getElementById('guestCountField');
+    const guestSelect = document.getElementById('guestCountSelect');
+    if(select.value === 'yes'){
+      field.style.display = 'block';
+      guestSelect.required = true;
+    } else {
+      field.style.display = 'none';
+      guestSelect.required = false;
+      guestSelect.value = '';
+    }
+  }
+
+  // ===== RSVP form =====
+  document.getElementById('rsvpForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const form = this;
+    const bringGuest = document.getElementById('rsvpBringGuest').value;
+    const guestCount = bringGuest === 'yes' ? (document.getElementById('guestCountSelect').value || '0') : '0';
+
+    const response = {
+      name: document.getElementById('rsvpName').value,
+      phone: document.getElementById('rsvpPhone').value,
+      attendance: document.getElementById('rsvpAttendance').value,
+      guestCount: guestCount,
+      message: document.getElementById('rsvpMessage').value,
+      submittedAt: new Date().toISOString()
+    };
+
+    function showSuccess(){
+      form.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+
+    function saveLocally(){
+      const existing = JSON.parse(localStorage.getItem('lbRsvpResponses') || '[]');
+      existing.push(Object.assign({ id: Date.now() }, response));
+      localStorage.setItem('lbRsvpResponses', JSON.stringify(existing));
+    }
+
+    if (lbDb) {
+      lbDb.collection('rsvps').add(response)
+        .then(showSuccess)
+        .catch(function(err){
+          console.error('Could not save to Firestore, saving locally instead.', err);
+          saveLocally();
+          showSuccess();
+        });
+    } else {
+      saveLocally();
+      showSuccess();
+    }
+  });
+
+  // ===== Gift wishlist modal =====
+  const wishlists = {
+    lesego: {
+      name: "Lesego",
+      prefix: "lsg",
+      items: [
+        "Airpods / Headphones",
+        "Tripod",
+        "Teddy Bear",
+        "Jewellery (Fashion Accesories)",
+        "Shein Dollar Print Pencil skirt",
+        "Perfume / fragrance gift sets",
+        "Gift vouchers (Woolworths, Mr Price)",
+        "Cash contribution"
+      ]
+    },
+    bonolo: {
+      name: "Bonolo",
+      prefix: "bnl",
+      items: [
+        "Pink Creative Bible For Girls",
+        "Teddy Bear",
+        "Jewellery (Fashion Accesories)",
+        "Pink Tambourine",
+        "Skincare & self-care hampers",
+        "OH SO HEAVENLY Gift box",
+        "Gift vouchers (Woolworths, Mr Price)",
+        "Cash contribution"
+      ]
+    }
+  };
+  function openGiftModal(person){
+    const data = wishlists[person];
+    if(!data) return;
+    document.getElementById('giftModalTitle').textContent = data.name + "'s Wishlist";
+    const list = document.getElementById('giftModalList');
+    list.innerHTML = '';
+    data.items.forEach(function(item, index){
+      const li = document.createElement('li');
+      const imageFile = 'gifts/' + data.prefix + '_' + (index + 1) + '.png';
+      li.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg><span>' + item + '</span><svg class="item-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>';
+      li.addEventListener('click', function(){
+        openGiftItemModal(imageFile, item);
+      });
+      list.appendChild(li);
+    });
+    document.getElementById('giftModal').classList.add('open');
+  }
+  function closeGiftModal(){
+    document.getElementById('giftModal').classList.remove('open');
+  }
+
+  // ===== Gift item image modal =====
+  function openGiftItemModal(imageFile, itemName){
+    const frame = document.getElementById('giftItemPhotoFrame');
+    document.getElementById('giftItemName').textContent = itemName;
+    frame.innerHTML = '';
+
+    const img = new Image();
+    img.alt = itemName;
+    img.onload = function(){
+      frame.appendChild(img);
+    };
+    img.onerror = function(){
+      frame.innerHTML = '<div class="photo-placeholder">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>' +
+        '<p>Photo coming soon</p></div>';
+    };
+    img.src = imageFile;
+
+    document.getElementById('giftItemModal').classList.add('open');
+  }
+  function closeGiftItemModal(){
+    document.getElementById('giftItemModal').classList.remove('open');
+  }
+
+  // ===== RSVP modal =====
+  function openRsvpModal(){
+    document.getElementById('rsvpModal').classList.add('open');
+  }
+  function closeRsvpModal(){
+    document.getElementById('rsvpModal').classList.remove('open');
+  }
+
+  // ===== Host login modal =====
+  function openHostLoginModal(){
+    document.getElementById('hostLoginModal').classList.add('open');
+  }
+  function closeHostLoginModal(){
+    document.getElementById('hostLoginModal').classList.remove('open');
+    document.getElementById('hostLoginError').style.display = 'none';
+  }
+
+  document.getElementById('hostLoginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const errorEl = document.getElementById('hostLoginError');
+    errorEl.style.display = 'none';
+
+    if (!lbFirebaseReady || !lbAuth) {
+      errorEl.textContent = 'Host login isn\'t set up yet for this site.';
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    const username = document.getElementById('hostLoginUsername').value.trim();
+    const password = document.getElementById('hostLoginPassword').value;
+    const email = window.lbUsernameToEmail(username);
+
+    lbAuth.signInWithEmailAndPassword(email, password)
+      .then(function(){
+        window.location.href = 'rsvp-responses.html';
+      })
+      .catch(function(){
+        errorEl.textContent = 'Incorrect username or password. Please try again.';
+        errorEl.style.display = 'block';
+      });
+  });
+
+  // ===== Gallery modal =====
+  function openGalleryModal(){
+    document.getElementById('galleryModal').classList.add('open');
+  }
+  function closeGalleryModal(){
+    document.getElementById('galleryModal').classList.remove('open');
+  }
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeGiftModal();
+      closeGiftItemModal();
+      closeRsvpModal();
+      closeGalleryModal();
+      closeHostLoginModal();
+    }
+  });
+
+  // ===== Add to calendar =====
+  function addToCalendar(){
+    const start = "20261129T140000";
+    const end = "20261129T180000";
+    const details = encodeURIComponent("Confirmation Ceremony of Lerato Mokoena & Nandiwe Khumalo");
+    const location = encodeURIComponent("10 Mphike Street, Mokoena Section, Katlehong");
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${details}&dates=${start}/${end}&location=${location}`;
+    window.open(url, '_blank');
+  }
+
+  // ===== Contact modal =====
+  // To edit the contact list: just add/remove/edit entries below.
+  // "name"  -> the person's display name shown on the list
+  // "phone" -> WhatsApp number in international format, digits only, no +, no spaces, no leading 0
+  //            e.g. South African number 082 123 4567 becomes "27821234567"
+  const contacts = [
+    { name: "Icke", phone: "27000000000" },
+    { name: "Lesego", phone: "27000000000" },
+    { name: "Bonolo", phone: "27000000000" }
+  ];
+  function openContactModal(){
+    const list = document.getElementById('contactModalList');
+    list.innerHTML = '';
+    contacts.forEach(function(person){
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = 'https://wa.me/' + person.phone;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.style.display = 'flex';
+      link.style.alignItems = 'center';
+      link.style.gap = '10px';
+      link.style.width = '100%';
+      link.style.color = 'inherit';
+      link.style.textDecoration = 'none';
+      link.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg><span>' + person.name + '</span><svg class="item-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>';
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+    document.getElementById('contactModal').classList.add('open');
+  }
+  function closeContactModal(){
+    document.getElementById('contactModal').classList.remove('open');
+  }
+</script>
+</body>
+</html>
